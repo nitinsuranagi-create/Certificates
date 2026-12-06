@@ -11,6 +11,7 @@
     <title>My Certificates | Nitin Suranagi</title>
 
     <style>
+
         * {
             margin: 0;
             padding: 0;
@@ -122,9 +123,11 @@
             box-shadow: 0 15px 35px #0005;
         }
 
+        /* Default certificate image - portrait */
+
         .image-container {
             width: 100%;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 3 / 4;
             background: #fff;
             overflow: hidden;
             display: flex;
@@ -137,6 +140,15 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        /* HackFusion remains horizontal */
+
+        .image-container.landscape {
+            aspect-ratio: 4 / 3;
+        }
+
+        .certificate-image.rotated {
             transform: rotate(-90deg) scale(1.333);
         }
 
@@ -229,7 +241,7 @@
 
         .modal-frame {
             width: 100%;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 3 / 4;
             background: white;
             overflow: hidden;
             display: flex;
@@ -238,10 +250,17 @@
             border-radius: 8px;
         }
 
+        .modal-frame.landscape {
+            aspect-ratio: 4 / 3;
+        }
+
         .modal-frame img {
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .modal-frame img.rotated {
             transform: rotate(-90deg) scale(1.333);
         }
 
@@ -260,6 +279,7 @@
         }
 
         @media(max-width: 600px) {
+
             header {
                 padding: 20px;
             }
@@ -281,18 +301,22 @@
                 grid-template-columns: 1fr;
             }
         }
+
     </style>
+
 </head>
 
 <body>
 
     <header>
+
         <div class="logo">NS.</div>
 
         <nav>
             <a href="#home">Home</a>
             <a href="#certificates">Certificates</a>
         </nav>
+
     </header>
 
     <section class="hero" id="home">
@@ -321,16 +345,16 @@
 
         <div class="certificate-grid">
 
-            <!-- Certificate 1 -->
+            <!-- Certificate 1: HackFusion -->
 
             <div class="certificate-card">
 
-                <div class="image-container"
-                     onclick="openCertificate('hack.jpeg')">
+                <div class="image-container landscape"
+                     onclick="openCertificate('hack.jpeg', true)">
 
                     <img src="hack.jpeg"
                          alt="HackFusion 2.0 Certificate"
-                         class="certificate-image">
+                         class="certificate-image rotated">
 
                 </div>
 
@@ -344,18 +368,19 @@
                         National Level Hackathon –
                         Certificate of Participation.
                         Organized by A.G.M. Rural College
-                        of Engineering and Technology, Varur.
+                        of Engineering and Technology,
+                        Varur.
                     </p>
 
                     <div class="buttons">
 
                         <button class="btn view-btn"
-                                onclick="openCertificate('hack.jpeg')">
+                                onclick="openCertificate('hack.jpeg', true)">
                             View Certificate
                         </button>
 
                         <a href="hack.jpeg"
-                           download
+                           download="HackFusion-2.0.jpeg"
                            class="btn download-btn">
                             Download
                         </a>
@@ -363,14 +388,15 @@
                     </div>
 
                 </div>
+
             </div>
 
-            <!-- Certificate 2 -->
+            <!-- Certificate 2: College Hackathon -->
 
             <div class="certificate-card">
 
                 <div class="image-container"
-                     onclick="openCertificate('ClgHackthon.jpeg')">
+                     onclick="openCertificate('ClgHackthon.jpeg', false)">
 
                     <img src="ClgHackthon.jpeg"
                          alt="College Hackathon Certificate"
@@ -392,7 +418,7 @@
                     <div class="buttons">
 
                         <button class="btn view-btn"
-                                onclick="openCertificate('ClgHackthon.jpeg')">
+                                onclick="openCertificate('ClgHackthon.jpeg', false)">
                             View Certificate
                         </button>
 
@@ -405,14 +431,15 @@
                     </div>
 
                 </div>
+
             </div>
 
-            <!-- Certificate 3 -->
+            <!-- Certificate 3: Machine Learning -->
 
             <div class="certificate-card">
 
                 <div class="image-container"
-                     onclick="openCertificate('MLP.jpeg')">
+                     onclick="openCertificate('MLP.jpeg', false)">
 
                     <img src="MLP.jpeg"
                          alt="Machine Learning Certificate"
@@ -434,7 +461,7 @@
                     <div class="buttons">
 
                         <button class="btn view-btn"
-                                onclick="openCertificate('MLP.jpeg')">
+                                onclick="openCertificate('MLP.jpeg', false)">
                             View Certificate
                         </button>
 
@@ -447,14 +474,15 @@
                     </div>
 
                 </div>
+
             </div>
 
-            <!-- Certificate 4 -->
+            <!-- Certificate 4: UI/UX -->
 
             <div class="certificate-card">
 
                 <div class="image-container"
-                     onclick="openCertificate('UIUX.jpeg')">
+                     onclick="openCertificate('UIUX.jpeg', false)">
 
                     <img src="UIUX.jpeg"
                          alt="UI UX Certificate"
@@ -476,7 +504,7 @@
                     <div class="buttons">
 
                         <button class="btn view-btn"
-                                onclick="openCertificate('UIUX.jpeg')">
+                                onclick="openCertificate('UIUX.jpeg', false)">
                             View Certificate
                         </button>
 
@@ -489,14 +517,15 @@
                     </div>
 
                 </div>
+
             </div>
 
-            <!-- Certificate 5 -->
+            <!-- Certificate 5: FSJ -->
 
             <div class="certificate-card">
 
                 <div class="image-container"
-                     onclick="openCertificate('FSJ.jpeg')">
+                     onclick="openCertificate('FSJ.jpeg', false)">
 
                     <img src="FSJ.jpeg"
                          alt="FSJ Certificate"
@@ -518,7 +547,7 @@
                     <div class="buttons">
 
                         <button class="btn view-btn"
-                                onclick="openCertificate('FSJ.jpeg')">
+                                onclick="openCertificate('FSJ.jpeg', false)">
                             View Certificate
                         </button>
 
@@ -531,6 +560,7 @@
                     </div>
 
                 </div>
+
             </div>
 
         </div>
@@ -562,7 +592,7 @@
                 &times;
             </button>
 
-            <div class="modal-frame">
+            <div class="modal-frame" id="modalFrame">
 
                 <img id="modalImage"
                      src="hack.jpeg"
@@ -579,15 +609,25 @@
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
-        function openCertificate(imagePath) {
+        function openCertificate(imagePath, isLandscape) {
 
-            document.getElementById("modalImage").src =
-                imagePath;
+            const modal = document.getElementById("certificateModal");
+            const modalImage = document.getElementById("modalImage");
+            const modalFrame = document.getElementById("modalFrame");
 
-            document.getElementById(
-                "certificateModal"
-            ).classList.add("active");
+            modalImage.src = imagePath;
 
+            modalImage.classList.toggle(
+                "rotated",
+                isLandscape
+            );
+
+            modalFrame.classList.toggle(
+                "landscape",
+                isLandscape
+            );
+
+            modal.classList.add("active");
         }
 
         function closeCertificate(event) {
