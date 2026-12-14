@@ -6,9 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Certificates and achievements of Nitin Suranagi.">
+    <meta name="description"
+          content="Certificates and achievements of Nitin Suranagi.">
 
-    <title>My Certificates | Nitin Suranagi</title>
+    <title>Certificates | Nitin Suranagi</title>
 
     <style>
 
@@ -18,6 +19,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
             background: #0b1020;
@@ -25,8 +30,10 @@
             min-height: 100vh;
         }
 
+        /* HEADER */
+
         header {
-            padding: 25px 8%;
+            padding: 23px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -34,55 +41,86 @@
         }
 
         .logo {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 800;
             color: #818cf8;
+            letter-spacing: -1px;
         }
 
         nav a {
             color: #cbd5e1;
             text-decoration: none;
-            margin-left: 25px;
-            font-size: 14px;
+            margin-left: 28px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
         nav a:hover {
             color: #818cf8;
         }
 
+        /* HERO */
+
         .hero {
-            text-align: center;
-            padding: 85px 20px 55px;
+            padding: 105px 8% 95px;
+            max-width: 1200px;
+            margin: auto;
         }
 
-        .hero .tag {
-            display: inline-block;
-            background: #202b4a;
+        .hero-tag {
             color: #a5b4fc;
-            padding: 8px 17px;
-            border-radius: 30px;
-            font-size: 13px;
-            margin-bottom: 22px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 23px;
         }
 
         .hero h1 {
-            font-size: clamp(35px, 6vw, 55px);
-            margin-bottom: 15px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.13;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
         }
 
         .hero h1 span {
+            display: block;
             color: #818cf8;
+            font-weight: 400;
         }
 
         .hero p {
+            max-width: 540px;
             color: #94a3b8;
-            max-width: 550px;
-            margin: auto;
-            line-height: 1.8;
+            font-size: 14px;
+            line-height: 1.9;
         }
 
+        .hero-note {
+            margin-top: 23px;
+            color: #a5b4fc;
+            font-size: 12px;
+        }
+
+        .hero-note span {
+            color: #818cf8;
+            margin-right: 8px;
+        }
+
+        /* CERTIFICATION SECTION */
+
         .section {
-            padding: 30px 8% 90px;
+            padding: 30px 8% 85px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: #a5b4fc;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
         }
 
         .section-heading {
@@ -90,144 +128,179 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 12px;
+            gap: 15px;
         }
 
         .section-heading h2 {
             font-size: 27px;
+            letter-spacing: -0.5px;
         }
 
         .count {
-            color: #a5b4fc;
-            font-size: 14px;
+            color: #94a3b8;
+            font-size: 12px;
         }
 
-        .certificate-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
-            gap: 25px;
+        /* HORIZONTAL CERTIFICATE CARDS */
+
+        .certificate-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         .certificate-card {
+            display: grid;
+            grid-template-columns: 40% 60%;
             background: #151e32;
             border: 1px solid #293650;
-            border-radius: 17px;
+            border-radius: 13px;
             overflow: hidden;
-            transition: 0.3s;
+            transition: 0.3s ease;
         }
 
         .certificate-card:hover {
-            transform: translateY(-7px);
+            transform: translateY(-3px);
             border-color: #818cf8;
-            box-shadow: 0 15px 35px #0005;
+            box-shadow: 0 12px 30px #0005;
         }
 
-        /* Default certificate image - portrait */
+        /* IMAGE */
 
         .image-container {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            background: #fff;
-            overflow: hidden;
+            background: #202b40;
+            min-height: 240px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            padding: 20px;
             cursor: pointer;
+            overflow: hidden;
         }
 
         .certificate-image {
             width: 100%;
-            height: 100%;
+            height: 220px;
             object-fit: contain;
+            transition: 0.3s;
         }
 
-        /* HackFusion remains horizontal */
-
-        .image-container.landscape {
-            aspect-ratio: 4 / 3;
+        .certificate-card:hover .certificate-image {
+            transform: scale(1.025);
         }
 
         .certificate-image.rotated {
-            transform: rotate(-90deg) scale(1.333);
+            transform: rotate(-90deg) scale(1.15);
         }
 
+        .certificate-card:hover .certificate-image.rotated {
+            transform: rotate(-90deg) scale(1.18);
+        }
+
+        /* CARD CONTENT */
+
         .card-content {
-            padding: 22px;
+            padding: 27px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
         }
 
         .category {
-            display: inline-block;
-            background: #28335a;
             color: #a5b4fc;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            margin-bottom: 13px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+        }
+
+        .number {
+            color: #64748b;
+            font-size: 10px;
         }
 
         .card-content h3 {
-            font-size: 19px;
-            margin-bottom: 10px;
+            font-size: 21px;
+            line-height: 1.35;
+            margin-bottom: 11px;
+            color: #f8fafc;
         }
 
         .card-content p {
             color: #94a3b8;
             font-size: 13px;
-            line-height: 1.7;
+            line-height: 1.8;
+            margin-bottom: 19px;
+            max-width: 520px;
+        }
+
+        .issuer-label {
+            color: #64748b;
+            font-size: 9px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .issuer {
+            color: #cbd5e1;
+            font-size: 12px;
             margin-bottom: 18px;
         }
 
-        .buttons {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            flex: 1;
-            text-align: center;
-            padding: 11px;
-            border-radius: 8px;
-            font-size: 13px;
+        .view-link {
+            display: inline-block;
+            width: fit-content;
+            color: #a5b4fc;
             text-decoration: none;
-            cursor: pointer;
-            border: none;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.3s;
         }
 
-        .view-btn {
-            background: #6366f1;
-            color: white;
+        .view-link:hover {
+            color: #818cf8;
         }
 
-        .download-btn {
-            background: #263149;
-            color: white;
+        .view-link span {
+            margin-left: 5px;
         }
 
-        .btn:hover {
-            opacity: 0.85;
-        }
+        /* FOOTER */
 
         footer {
-            text-align: center;
-            padding: 28px 15px;
-            color: #64748b;
+            padding: 27px 8%;
             border-top: 1px solid #263149;
-            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #64748b;
+            font-size: 12px;
+            gap: 15px;
         }
 
-        /* Certificate popup */
+        footer strong {
+            color: #a5b4fc;
+        }
+
+        /* CERTIFICATE MODAL */
 
         .modal {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: #000e;
+            background: #050816ee;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 25px;
         }
 
         .modal.active {
@@ -235,70 +308,96 @@
         }
 
         .modal-content {
-            width: min(900px, 95vw);
             position: relative;
-        }
-
-        .modal-frame {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            background: white;
-            overflow: hidden;
+            width: min(900px, 95vw);
+            height: min(85vh, 750px);
+            background: #151e32;
+            border: 1px solid #293650;
+            border-radius: 12px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            border-radius: 8px;
+            justify-content: center;
+            padding: 20px;
         }
 
-        .modal-frame.landscape {
-            aspect-ratio: 4 / 3;
-        }
-
-        .modal-frame img {
-            width: 100%;
-            height: 100%;
+        .modal-content img {
+            max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
         }
 
-        .modal-frame img.rotated {
-            transform: rotate(-90deg) scale(1.333);
+        .modal-content img.rotated {
+            transform: rotate(-90deg);
+            max-width: 80%;
+            max-height: 80%;
         }
 
         .close {
             position: absolute;
-            right: 0;
-            top: -45px;
+            right: 12px;
+            top: 10px;
+            width: 35px;
+            height: 35px;
             background: #6366f1;
             color: white;
             border: none;
-            width: 35px;
-            height: 35px;
             border-radius: 50%;
-            font-size: 23px;
+            font-size: 22px;
             cursor: pointer;
         }
 
-        @media(max-width: 600px) {
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
 
             header {
                 padding: 20px;
             }
 
             nav a {
-                margin-left: 10px;
+                margin-left: 13px;
                 font-size: 12px;
             }
 
             .hero {
-                padding-top: 65px;
+                padding: 75px 22px 60px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
             }
 
             .section {
-                padding: 25px 20px 60px;
+                padding: 25px 20px 55px;
             }
 
-            .certificate-grid {
+            .certificate-card {
                 grid-template-columns: 1fr;
+            }
+
+            .image-container {
+                min-height: 230px;
+            }
+
+            .certificate-image {
+                height: 210px;
+            }
+
+            .card-content {
+                padding: 23px;
+            }
+
+            .card-content h3 {
+                font-size: 19px;
+            }
+
+            .section-heading h2 {
+                font-size: 23px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
             }
         }
 
@@ -308,90 +407,118 @@
 
 <body>
 
+    <!-- HEADER -->
+
     <header>
 
-        <div class="logo">NS.</div>
+        <div class="logo">Nitin.</div>
 
         <nav>
             <a href="#home">Home</a>
-            <a href="#certificates">Certificates</a>
+            <a href="#certificates">Certifications</a>
         </nav>
 
     </header>
 
+
+    <!-- HERO -->
+
     <section class="hero" id="home">
 
-        <div class="tag">MY ACHIEVEMENTS</div>
+        <div class="hero-tag">
+            LEARNING & DEVELOPMENT
+        </div>
 
-        <h1>My <span>Certificates</span></h1>
+        <h1>
+            A record of
+            <span>continuous learning.</span>
+        </h1>
 
         <p>
             Welcome to my certificate portfolio.
-            Here I showcase my achievements, technical
-            skills, workshops, and learning experiences.
+            This space showcases the workshops, hackathons,
+            technical training programs, and certifications
+            I have completed throughout my learning journey.
         </p>
+
+        <div class="hero-note">
+            <span>●</span> Curiosity. Learning. Growth.
+        </div>
 
     </section>
 
+
+    <!-- CERTIFICATES -->
+
     <section class="section" id="certificates">
+
+        <div class="section-label">
+            SELECTED ACHIEVEMENTS
+        </div>
 
         <div class="section-heading">
 
             <h2>My Certifications</h2>
 
-            <span class="count">05 Certificates</span>
+            <span class="count">
+                Workshops, training & professional development
+            </span>
 
         </div>
 
-        <div class="certificate-grid">
 
-            <!-- Certificate 1: HackFusion -->
+        <div class="certificate-list">
+
+
+            <!-- 01 HACKFUSION -->
 
             <div class="certificate-card">
 
-                <div class="image-container landscape"
+                <div class="image-container"
                      onclick="openCertificate('hack.jpeg', true)">
 
                     <img src="hack.jpeg"
-                         alt="HackFusion 2.0 Certificate"
+                         alt="HackFusion 2.0 National Level Hackathon Certificate"
                          class="certificate-image rotated">
 
                 </div>
 
                 <div class="card-content">
 
-                    <span class="category">HACKATHON</span>
+                    <div class="card-top">
 
-                    <h3>HackFusion 2.0</h3>
+                        <span class="category">HACKATHON & INNOVATION</span>
 
-                    <p>
-                        National Level Hackathon –
-                        Certificate of Participation.
-                        Organized by A.G.M. Rural College
-                        of Engineering and Technology,
-                        Varur.
-                    </p>
-
-                    <div class="buttons">
-
-                        <button class="btn view-btn"
-                                onclick="openCertificate('hack.jpeg', true)">
-                            View Certificate
-                        </button>
-
-                        <a href="hack.jpeg"
-                           download="HackFusion-2.0.jpeg"
-                           class="btn download-btn">
-                            Download
-                        </a>
+                        <span class="number">01 / CERTIFICATE</span>
 
                     </div>
+
+                    <h3>HackFusion 2.0 – National Level Hackathon</h3>
+
+                    <p>
+                        Participated in a national-level hackathon,
+                        gaining experience in collaborative problem-solving,
+                        innovative thinking, and developing technology-based solutions.
+                    </p>
+
+                    <div class="issuer-label">ISSUED BY</div>
+
+                    <div class="issuer">
+                        A.G.M. Rural College
+                    </div>
+
+                    <a href="hack.jpeg"
+                       class="view-link"
+                       target="_blank">
+                        View certificate <span>↗</span>
+                    </a>
 
                 </div>
 
             </div>
 
-            <!-- Certificate 2: College Hackathon -->
+
+            <!-- 02 KLE HACKATHON -->
 
             <div class="certificate-card">
 
@@ -399,42 +526,48 @@
                      onclick="openCertificate('ClgHackthon.jpeg', false)">
 
                     <img src="ClgHackthon.jpeg"
-                         alt="College Hackathon Certificate"
+                         alt="KLE College Hackathon Certificate"
                          class="certificate-image">
 
                 </div>
 
                 <div class="card-content">
 
-                    <span class="category">HACKATHON</span>
+                    <div class="card-top">
 
-                    <h3>College Hackathon</h3>
+                        <span class="category">HACKATHON</span>
 
-                    <p>
-                        Certificate related to college-level
-                        hackathon participation and achievement.
-                    </p>
-
-                    <div class="buttons">
-
-                        <button class="btn view-btn"
-                                onclick="openCertificate('ClgHackthon.jpeg', false)">
-                            View Certificate
-                        </button>
-
-                        <a href="ClgHackthon.jpeg"
-                           download
-                           class="btn download-btn">
-                            Download
-                        </a>
+                        <span class="number">02 / CERTIFICATE</span>
 
                     </div>
+
+                    <h3>KLE Hackathon</h3>
+
+                    <p>
+                        Participated in a college-level hackathon
+                        focused on technical creativity, teamwork,
+                        problem-solving, and practical application
+                        of programming knowledge.
+                    </p>
+
+                    <div class="issuer-label">ISSUED BY</div>
+
+                    <div class="issuer">
+                        KLE Society's G.H. BCA College
+                    </div>
+
+                    <a href="ClgHackthon.jpeg"
+                       class="view-link"
+                       target="_blank">
+                        View certificate <span>↗</span>
+                    </a>
 
                 </div>
 
             </div>
 
-            <!-- Certificate 3: Machine Learning -->
+
+            <!-- 03 MACHINE LEARNING -->
 
             <div class="certificate-card">
 
@@ -449,35 +582,41 @@
 
                 <div class="card-content">
 
-                    <span class="category">MACHINE LEARNING</span>
+                    <div class="card-top">
 
-                    <h3>Machine Learning</h3>
+                        <span class="category">MACHINE LEARNING</span>
 
-                    <p>
-                        Certificate related to Machine Learning
-                        and technical learning.
-                    </p>
-
-                    <div class="buttons">
-
-                        <button class="btn view-btn"
-                                onclick="openCertificate('MLP.jpeg', false)">
-                            View Certificate
-                        </button>
-
-                        <a href="MLP.jpeg"
-                           download
-                           class="btn download-btn">
-                            Download
-                        </a>
+                        <span class="number">03 / CERTIFICATE</span>
 
                     </div>
+
+                    <h3>Machine Learning Certificate</h3>
+
+                    <p>
+                        Recognizes learning in Machine Learning
+                        concepts and technical approaches used
+                        to understand data, develop predictive
+                        models, and explore intelligent applications.
+                    </p>
+
+                    <div class="issuer-label">CERTIFICATE</div>
+
+                    <div class="issuer">
+                        Machine Learning
+                    </div>
+
+                    <a href="MLP.jpeg"
+                       class="view-link"
+                       target="_blank">
+                        View certificate <span>↗</span>
+                    </a>
 
                 </div>
 
             </div>
 
-            <!-- Certificate 4: UI/UX -->
+
+            <!-- 04 UI UX -->
 
             <div class="certificate-card">
 
@@ -485,42 +624,48 @@
                      onclick="openCertificate('UIUX.jpeg', false)">
 
                     <img src="UIUX.jpeg"
-                         alt="UI UX Certificate"
+                         alt="UI UX Design Certificate"
                          class="certificate-image">
 
                 </div>
 
                 <div class="card-content">
 
-                    <span class="category">UI/UX DESIGN</span>
+                    <div class="card-top">
+
+                        <span class="category">UI/UX DESIGN & DEVELOPMENT</span>
+
+                        <span class="number">04 / CERTIFICATE</span>
+
+                    </div>
 
                     <h3>UI/UX Design</h3>
 
                     <p>
-                        Certificate related to User Interface
-                        and User Experience design.
+                        Focused on user interface and user experience
+                        design principles, visual organization,
+                        layout planning, and creating user-friendly
+                        digital experiences.
                     </p>
 
-                    <div class="buttons">
+                    <div class="issuer-label">CERTIFICATE</div>
 
-                        <button class="btn view-btn"
-                                onclick="openCertificate('UIUX.jpeg', false)">
-                            View Certificate
-                        </button>
-
-                        <a href="UIUX.jpeg"
-                           download
-                           class="btn download-btn">
-                            Download
-                        </a>
-
+                    <div class="issuer">
+                        UI/UX Design
                     </div>
+
+                    <a href="UIUX.jpeg"
+                       class="view-link"
+                       target="_blank">
+                        View certificate <span>↗</span>
+                    </a>
 
                 </div>
 
             </div>
 
-            <!-- Certificate 5: FSJ -->
+
+            <!-- 05 JAVA FULL STACK -->
 
             <div class="certificate-card">
 
@@ -528,61 +673,69 @@
                      onclick="openCertificate('FSJ.jpeg', false)">
 
                     <img src="FSJ.jpeg"
-                         alt="FSJ Certificate"
+                         alt="Java Full Stack Development Certificate"
                          class="certificate-image">
 
                 </div>
 
                 <div class="card-content">
 
-                    <span class="category">TECHNICAL</span>
+                    <div class="card-top">
 
-                    <h3>FSJ Certificate</h3>
+                        <span class="category">FULL STACK DEVELOPMENT</span>
 
-                    <p>
-                        Technical certificate uploaded to
-                        my certificate collection.
-                    </p>
-
-                    <div class="buttons">
-
-                        <button class="btn view-btn"
-                                onclick="openCertificate('FSJ.jpeg', false)">
-                            View Certificate
-                        </button>
-
-                        <a href="FSJ.jpeg"
-                           download
-                           class="btn download-btn">
-                            Download
-                        </a>
+                        <span class="number">05 / CERTIFICATE</span>
 
                     </div>
+
+                    <h3>Java Full Stack Development</h3>
+
+                    <p>
+                        Focused on full-stack development concepts,
+                        including application development,
+                        frontend and backend technologies,
+                        and building web-based solutions.
+                    </p>
+
+                    <div class="issuer-label">CERTIFICATE</div>
+
+                    <div class="issuer">
+                        Java Full Stack Development
+                    </div>
+
+                    <a href="FSJ.jpeg"
+                       class="view-link"
+                       target="_blank">
+                        View certificate <span>↗</span>
+                    </a>
 
                 </div>
 
             </div>
 
+
         </div>
 
     </section>
 
+
+    <!-- FOOTER -->
+
     <footer>
 
-        <p>
-            © <span id="year"></span> Nitin Suranagi.
-            All Rights Reserved.
-        </p>
+        <strong>Nitin Suranagi</strong>
 
-        <p style="margin-top:8px">
-            Built with HTML, CSS & JavaScript
-        </p>
+        <span>
+            © <span id="year"></span> All Rights Reserved.
+        </span>
 
     </footer>
 
-    <!-- Certificate Preview Modal -->
 
-    <div class="modal" id="certificateModal"
+    <!-- CERTIFICATE PREVIEW -->
+
+    <div class="modal"
+         id="certificateModal"
          onclick="closeCertificate(event)">
 
         <div class="modal-content">
@@ -592,43 +745,42 @@
                 &times;
             </button>
 
-            <div class="modal-frame" id="modalFrame">
-
-                <img id="modalImage"
-                     src="hack.jpeg"
-                     alt="Certificate preview">
-
-            </div>
+            <img id="modalImage"
+                 src=""
+                 alt="Certificate preview">
 
         </div>
 
     </div>
+
+
+    <!-- JAVASCRIPT -->
 
     <script>
 
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
+
         function openCertificate(imagePath, isLandscape) {
 
-            const modal = document.getElementById("certificateModal");
-            const modalImage = document.getElementById("modalImage");
-            const modalFrame = document.getElementById("modalFrame");
+            const modal =
+                document.getElementById("certificateModal");
 
-            modalImage.src = imagePath;
+            const image =
+                document.getElementById("modalImage");
 
-            modalImage.classList.toggle(
+            image.src = imagePath;
+
+            image.classList.toggle(
                 "rotated",
                 isLandscape
             );
 
-            modalFrame.classList.toggle(
-                "landscape",
-                isLandscape
-            );
-
             modal.classList.add("active");
+
         }
+
 
         function closeCertificate(event) {
 
@@ -644,6 +796,7 @@
             }
 
         }
+
 
         document.addEventListener("keydown", function(event) {
 
